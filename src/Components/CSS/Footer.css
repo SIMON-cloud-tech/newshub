@@ -1,0 +1,98 @@
+/* Footer main container */
+.footer {
+  background: #0a192f; /* dark professional background */
+  color: #fff;
+  padding: 2rem 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Flex layout for sections */
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap; /* allows stacking on mobile */
+  gap: 2rem;
+}
+
+/* Each section */
+.footer-section {
+  flex: 1;
+  min-width: 220px; /* ensures readability on small screens */
+}
+
+/* Logo styling */
+.footer-logo {
+  color: #64ffda; /* accent color */
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-about {
+  font-size: 0.9rem;
+  color: #ccc;
+  line-height: 1.4;
+}
+
+/* Quick links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #64ffda;
+}
+
+/* Contact & socials */
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.footer-socials a {
+  color: #64ffda;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #fff;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  text-align: center;
+  margin-top: 2rem;
+  border-top: 1px solid #333;
+  padding-top: 1rem;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-socials {
+    flex-wrap: wrap;
+  }
+}
