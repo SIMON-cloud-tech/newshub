@@ -10,23 +10,27 @@
 .hero-container h1 {
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
-  color: #222;
+  color: var(--text-primary);
   font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 .hero-card {
-  background: #fff;
+  background: var(--card-bg);
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   padding: 1rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  backdrop-filter: blur(10px);
 }
 
 .hero-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  border-color: rgba(212, 175, 55, 0.4);
 }
 
 .hero-card img {
@@ -40,30 +44,32 @@
 .hero-card h3 {
   font-size: 1.2rem;
   margin: 0.5rem 0;
-  color: #333;
+  color: var(--text-primary);
   text-align: center;
 }
 
 .hero-card p {
   font-size: 0.95rem;
-  color: #555;
+  color: var(--text-secondary);
   margin-bottom: 1rem;
   text-align: center;
 }
 
 .hero-card button {
-  background: #0077ff;
-  color: #fff;
+  background: linear-gradient(135deg, #d4af37, #f4e4bc);
+  color: #1a1a2e;
   border: none;
   padding: 0.6rem 1.2rem;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
-  transition: background 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .hero-card button:hover {
-  background: #005fcc;
+  background: linear-gradient(135deg, #f4e4bc, #d4af37);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
 }
 
 .show-more {
@@ -72,8 +78,8 @@
 
 .show-more button {
   background: transparent;
-  border: 2px solid #0077ff;
-  color: #0077ff;
+  border: 2px solid #d4af37;
+  color: #d4af37;
   padding: 0.6rem 1.2rem;
   border-radius: 6px;
   cursor: pointer;
@@ -82,8 +88,11 @@
 }
 
 .show-more button:hover {
-  background: #0077ff;
-  color: #fff;
+  background: linear-gradient(135deg, #d4af37, #f4e4bc);
+  color: #1a1a2e;
+  border-color: #f4e4bc;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
 }
 
 /* Spinner styling */
@@ -104,7 +113,7 @@
 .spinner div {
   width: 12px;
   height: 12px;
-  background: #0077ff;
+  background: #d4af37;
   border-radius: 50%;
   animation: bounce 0.6s infinite alternate;
 }
@@ -125,10 +134,11 @@
 }
 
 .error {
-  color: red;
+  color: #ff6b6b;
   font-weight: bold;
   text-align: center;
   margin-top: 2rem;
+  text-shadow: 0 0 8px rgba(255, 107, 107, 0.5);
 }
 
 .hero-grid {

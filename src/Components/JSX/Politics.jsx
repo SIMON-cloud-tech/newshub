@@ -1,5 +1,5 @@
 
-import react, {useState, useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 
 function Politics(){
     const [articles, setArticles] = useState([]);
@@ -9,7 +9,7 @@ function Politics(){
 
     useEffect(()=> {
         const localKey = "politics";
-        const cached = localStorage.getItem(cached);
+        const cached = localStorage.getItem(localKey);
 
         if(cached){
             setArticles(JSON.parse(cached));
@@ -19,7 +19,7 @@ function Politics(){
 
         const fetchArticles = async ()=> {
             try{
-                const res = await fetch("https");
+                const res = await fetch(`https://newsapi.org/v2/top-headlines?category=politics&country=us&apiKey=${import.meta.env.VITE_NEWS_API_KEY}`);
                 if(!res.ok) throw new Error("Could not load news");
                 const data = await res.json();
                 setArticles(data.articles || []);
@@ -38,7 +38,7 @@ function Politics(){
 
         if(loading){
             return(
-                <div className="spinner-cpntainer">
+                <div className="spinner-container">
                     <div className="spinner">
                         <div></div>
                         <div></div>
@@ -56,13 +56,13 @@ function Politics(){
                 <div className="show-more">
                     <button onClick={()=> setShowAll(prev=> !prev)}>{showAll ? "Show Less" : " Show More"}</button>
                 </div>
-                <div className="educatiuon-grid">
+                <div className="education-grid">
                     {visibleData.map((article, index) => (
                         <div key={index} className='education-card'>
-                            {article.urlToImage (<img src={article.urlToImage} alt={article.title} />)}
+                            {article.urlToImage && <img src={article.urlToImage} alt={article.title} />}
                             <h3>{article.title}</h3>
                             <p>{article.description || article.content}</p>
-                            <a href={article.url} target="__blank" rel="noopener noreferrer">
+                            <a href={article.url} target="_blank" rel="noopener noreferrer">
                                 <button className="btn">Read more</button>
                             </a>
                         </div>

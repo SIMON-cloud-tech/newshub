@@ -3,12 +3,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #0a192f; /* dark professional background */
-  padding: 0.6rem 1.2rem; /* reduced padding for tighter look */
+  background: linear-gradient(135deg, #2d3561 0%, #1f2847 100%);
+  padding: 0.6rem 1.2rem;
   color: #fff;
   position: sticky;
   top: 0;
   z-index: 1000;
+  border-bottom: 2px solid #d4af37;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 /* Logo always top-left */
@@ -17,15 +19,17 @@
 }
 
 .logo a {
-  color: #64ffda; /* accent color */
+  color: #d4af37;
   font-size: 1.3rem;
   font-weight: bold;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .logo a:hover {
-  color: #ffffff;
+  color: #f4e4bc;
+  transform: translateY(-2px);
 }
 
 /* Hamburger icon (hidden on desktop) */
@@ -49,7 +53,8 @@
 }
 
 .menu a:hover {
-  color: #64ffda;
+  color: #d4af37;
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
 }
 
 /* Search bar */
@@ -67,17 +72,20 @@
 }
 
 .search button {
-  background: #64ffda;
+  background: linear-gradient(135deg, #d4af37, #f4e4bc);
   border: none;
   padding: 0.4rem 0.8rem;
   border-radius: 4px;
   cursor: pointer;
   font-weight: 600;
-  transition: background 0.3s ease;
+  transition: all 0.3s ease;
+  color: #1a1a2e;
 }
 
 .search button:hover {
-  background: #52e0c4;
+  background: linear-gradient(135deg, #f4e4bc, #d4af37);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
 }
 
 /* Results section */
@@ -89,10 +97,12 @@
 }
 
 .card {
-  background: #f9f9f9;
-  border-radius: 8px;
+  background: var(--card-bg);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  backdrop-filter: blur(10px);
 }
 
 .card-image {
@@ -108,26 +118,30 @@
 .card-content h3 {
   font-size: 1rem;
   margin-bottom: 0.5rem;
+  color: var(--text-primary);
 }
 
 .card-content p {
   font-size: 0.9rem;
-  color: #555;
+  color: var(--text-secondary);
   margin-bottom: 0.8rem;
 }
 
 .card-content button {
-  background: #0077ff;
-  color: #fff;
+  background: linear-gradient(135deg, #d4af37, #f4e4bc);
+  color: #1a1a2e;
   border: none;
   padding: 0.4rem 0.8rem;
   border-radius: 4px;
   cursor: pointer;
   font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .card-content button:hover {
-  background: #005fcc;
+  background: linear-gradient(135deg, #f4e4bc, #d4af37);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
 }
 
 /* Mobile responsiveness */
@@ -139,13 +153,15 @@
   .menu {
     display: none;
     flex-direction: column;
-    background: #0a192f;
+    background: rgba(31, 40, 71, 0.95);
     position: absolute;
     top: 60px;
     right: 0;
     width: 220px;
     padding: 1rem;
-    border-radius: 4px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
   }
 
   .menu.menu-open {

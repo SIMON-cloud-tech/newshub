@@ -11,17 +11,17 @@ function Hero() {
 
   const navigate = useNavigate();//an helper function to navigate through all the categories
 
-  const categories = [ //predefination of the categories
-    "technology",
-    "general",
-    "business",
-    "health",
-    "sports",
-    "entertainment",
-    "science"
-  ];
-
   useEffect(() => { //to fetch data from an external api
+    const categories = [ //predefination of the categories
+      "technology",
+      "general",
+      "business",
+      "health",
+      "sports",
+      "entertainment",
+      "science"
+    ];
+
     const fetchData = async () => { //we use asynchronous js to fetch data gracefully
       try {
         const results = await Promise.all( //use the Promise.all function to release or fetch and release all the data at once
