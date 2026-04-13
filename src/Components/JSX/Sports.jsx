@@ -3,7 +3,6 @@ import '../CSS/Education.css'; // ✅ reuse same CSS
 
 function Sports() {
   const [articles, setArticles] = useState([]);
-  const [selectedArticle, setSelectedArticle] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showAll, setShowAll] = useState(false);
@@ -61,28 +60,14 @@ function Sports() {
             {article.urlToImage && <img src={article.urlToImage} alt={article.title} />}
             <h3>{article.title}</h3>
             <p>{article.description}</p>
-            <button onClick={() => setSelectedArticle(article)}>Read More</button>
+           <p>
+              <a href={article.url} target="_blank" rel="noopener noreferrer" className="full-article-link">
+                Read More
+              </a>
+              </p>
           </div>
         ))}
       </div>
-
-      {selectedArticle && (
-        <div className="modal-overlay" onClick={() => setSelectedArticle(null)}>
-          <div className="modal-content" onClick={e => e.stopPropagation()}>
-            <h2>{selectedArticle.title}</h2>
-            {selectedArticle.urlToImage && <img src={selectedArticle.urlToImage} alt={selectedArticle.title} />}
-            <p>{selectedArticle.content || selectedArticle.description}</p>
-            {selectedArticle.author && <p><b>Author:</b> {selectedArticle.author}</p>}
-            {selectedArticle.publishedAt && <p><b>Date:</b> {new Date(selectedArticle.publishedAt).toLocaleString()}</p>}
-            <p>
-              <a href={selectedArticle.url} target="_blank" rel="noopener noreferrer" className="full-article-link">
-                Read Full Article
-              </a>
-            </p>
-            <button onClick={() => setSelectedArticle(null)}>Close</button>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

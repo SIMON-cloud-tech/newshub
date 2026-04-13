@@ -20,6 +20,16 @@ import Entertainment from './Components/JSX/Entertainment';
         <SEO />
         <Navbar />
         <Routes>
+            <Route path="/" element={
+                <>
+                    <SEO 
+                        title="NewsHub - Your Daily Source for Breaking News & Updates" 
+                        description="Stay informed with the latest breaking news, politics, technology, business, health, sports, and entertainment stories from around the world."
+                        keywords="news, breaking news, politics, technology, business, health, sports, entertainment, current events, world news"
+                    />
+                    <Hero />
+                </>
+            } />
             <Route path="/hero" element={
                 <>
                     <SEO 
