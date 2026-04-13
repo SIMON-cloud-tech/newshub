@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiMenu } from "react-icons/fi";
-import "../CSS/Navbar.css"; 
+import "../CSS/Navbar.css";
+import { searchNews, getApiStatus } from "../../utils/api"; 
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,11 +13,13 @@ function Navbar() {
     if (searchQuery.trim() === "") return;
 
     try {
-      const res = await fetch(
-        `https://newsapi.org/v2/everything?q=${encodeURIComponent(searchQuery)}&apiKey=${import.meta.env.VITE_NEWS_API_KEY}`
-      );
-      const data = await res.json();
+      const data = await searchNews(searchQuery);
       setArticles(data.articles || []);
+      
+      const apiStatus = getApiStatus();
+      if (!apiStatus.hasApiKey) {
+        console.warn(apiStatus.message);
+      }
     } catch (error) {
       console.error("Error fetching news:", error);
     }

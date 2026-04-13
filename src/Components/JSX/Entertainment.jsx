@@ -1,37 +1,38 @@
 import React, { useState, useEffect } from 'react';
-import '../CSS/Education.css'; // ✅ reuse same CSS
+import '../CSS/Education.css'; 
+import { fetchNews, getApiStatus } from '../../utils/api'; 
 
 function Entertainment() {
-  const [articles, setArticles] = useState([]); //to store the article in an empty array
-  const [error, setError] = useState(null); //to store the error
+  const [articles, setArticles] = useState([]); 
+  const [error, setError] = useState(null); 
   const [loading, setLoading] = useState(true);//to toggle between the loading and running states
   const [showAll, setShowAll] = useState(false);//to toggle between initial and user preferenced no of cards
 
-  useEffect(() => { //to store, access
-  //  data from the local storage and from an external api,
-  //  to also ensure the effect runs once
-    const localKey = "entertainmentArticles"; //to store entertainment news in its own key in the localstorage
+  useEffect(() => { 
+    const localKey = "entertainmentArticles"; 
     const cached = localStorage.getItem(localKey);//to access the stored data
     //check if data exist in the local storage
     if (cached) { 
-      setArticles(JSON.parse(cached)); //if exists we define our state of articles
+      setArticles(JSON.parse(cached)); 
       setLoading(false);// and set loading to false to display only our data
       return; //otherwise proceed to the external API.
     }
 
-    const fetchArticles = async () => { //we use async to avoid race conditions and fetch data from the external api
-      try { // to gracefully handle errors
-        const res = await fetch( //the external api accessed via .env
-          `https://newsapi.org/v2/top-headlines?category=entertainment&country=us&apiKey=${import.meta.env.VITE_NEWS_API_KEY}`
-        );
-        if (!res.ok) throw new Error("Could not fetch entertainment news");//if the api is unreached 
-        // or if http status is not 200 we return an error
-            const data = await res.json(); //if success we return our data as a json object to be populated by our map function
-        setArticles(data.articles || []);//to avoid crashing the ui if the api returns nothing
-        localStorage.setItem(localKey, JSON.stringify(data.articles)); //to store the api result in the specified key in the local storage
-      } catch (err) { //spot and grab the error then 
-        console.error(err); //reveal it to the console
-        setError("Could not load entertainment news"); // and alert the user from the ui
+    const fetchArticles = async () => { 
+      try { 
+        const apiStatus = getApiStatus();
+        const data = await fetchNews('entertainment');
+        setArticles(data.articles || []);
+        
+        // Only cache if we have real API data
+        if (apiStatus.hasApiKey) {
+          localStorage.setItem(localKey, JSON.stringify(data.articles));
+        } else {
+          setError("Demo Mode: Using sample data. Add API key for live entertainment news.");
+        }
+      } catch (err) { 
+        console.error(err); 
+        setError("Could not load entertainment news"); 
       } finally {// if no error at all, we set
         setLoading(false);//we set the loading to false so as to hide our spinner.
       }

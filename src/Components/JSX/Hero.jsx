@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import '../CSS/Hero.css';
+import { fetchNews, getApiStatus } from '../../utils/api';
 
 function Hero() {
   //State management to store the data after fetch
@@ -24,12 +25,14 @@ function Hero() {
 
     const fetchData = async () => { //we use asynchronous js to fetch data gracefully
       try {
+        const apiStatus = getApiStatus();
+        if (!apiStatus.hasApiKey) {
+          setError(apiStatus.message);
+        }
+
         const results = await Promise.all( //use the Promise.all function to release or fetch and release all the data at once
           categories.map(async (category) => { //map to filter the fetched data
-            const res = await fetch(
-              `https://newsapi.org/v2/top-headlines?q=${category}&country=us&apiKey=${import.meta.env.VITE_NEWS_API_KEY}`
-            );
-            const data = await res.json(); //render the fetched data as a json file 
+            const data = await fetchNews(category);
             return {
               category,
               article: data.articles[0] || null
@@ -37,6 +40,10 @@ function Hero() {
           })
         );
         setCategoriesData(results.filter(item => item.article !== null)); //filter the categories by article
+        
+        if (!apiStatus.hasApiKey) {
+          setError("Demo Mode: Using sample data. Add API key for live news.");
+        }
       } catch (err) {//gracefully handle errors
         console.error(err);
         setError("Failed to fetch categories.");

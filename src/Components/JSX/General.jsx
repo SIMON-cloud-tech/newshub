@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import '../CSS/Education.css'; // ✅ reuse same CSS
+import '../CSS/Education.css';
+import { fetchNews, getApiStatus } from '../../utils/api'; // ✅ reuse same CSS
 
 function General() {
   const [articles, setArticles] = useState([]);
@@ -18,13 +19,17 @@ function General() {
 
     const fetchArticles = async () => {
       try {
-        const res = await fetch(
-          `https://newsapi.org/v2/top-headlines?category=general&country=us&apiKey=${import.meta.env.VITE_NEWS_API_KEY}`
-        );
-        if (!res.ok) throw new Error("Could not fetch general news");
-        const data = await res.json();
+        const apiStatus = getApiStatus();
+        
+        const data = await fetchNews('general');
         setArticles(data.articles || []);
-        localStorage.setItem(localKey, JSON.stringify(data.articles));
+        
+        // Only cache if we have real API data
+        if (apiStatus.hasApiKey) {
+          localStorage.setItem(localKey, JSON.stringify(data.articles));
+        } else {
+          setError("Demo Mode: Using sample data. Add API key for live general news.");
+        }
       } catch (err) {
         console.error(err);
         setError("Could not load general news");
