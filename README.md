@@ -192,7 +192,8 @@ The project follows strict code quality standards:
 
 ## Deployment
 
-The application is configured for GitHub Pages deployment:
+### Development/Demo Mode (GitHub Pages)
+The current setup works with demo data on GitHub Pages:
 
 1. **Automatic Deployment**
 ```bash
@@ -203,6 +204,48 @@ npm run deploy
 ```bash
 npm run build
 npm run predeploy
+```
+
+### Production Deployment (Live API Data)
+
+#### Option 1: Backend Proxy Server (Recommended)
+```bash
+# 1. Create backend server (examples/server-proxy.js)
+npm install express cors dotenv
+
+# 2. Deploy to hosting service
+# Heroku, DigitalOcean, AWS, Railway
+
+# 3. Update frontend API calls to use proxy
+# See examples/production-api-utility.js
+```
+
+#### Option 2: Serverless Functions (Easiest)
+```bash
+# 1. Deploy to Vercel/Netlify
+# 2. Create API routes (examples/serverless-function.js)
+# 3. Store API keys in platform environment variables
+```
+
+#### Option 3: Third-party API Services
+```bash
+# Use services like RapidAPI or API Gateway
+# They handle API key management and proxying
+```
+
+### Environment Variables for Production
+```bash
+# NEVER commit API keys to git
+# Store in platform environment variables:
+
+# Vercel/Netlify Dashboard:
+# NEWS_API_KEY=your_actual_api_key
+
+# Heroku:
+# heroku config:set NEWS_API_KEY=your_actual_api_key
+
+# AWS/Railway:
+# Use platform's environment variables section
 ```
 
 ## API Usage

@@ -1,10 +1,19 @@
 // API utility for handling News API requests with fallbacks
+// Production-ready with serverless function integration
 
+// Determine if we're in production and should use serverless functions
+const isProduction = import.meta.env.PROD || window.location.hostname !== 'localhost';
 const API_KEY = import.meta.env.VITE_NEWS_API_KEY;
-const BASE_URL = 'https://newsapi.org/v2';
+
+// Production API endpoints (serverless functions)
+const PRODUCTION_BASE_URL = '/api'; // Vercel serverless functions
+const DEVELOPMENT_BASE_URL = 'https://newsapi.org/v2';
 
 // Check if API key is available
 const hasApiKey = API_KEY && API_KEY !== 'undefined' && API_KEY !== '';
+
+// Determine which API to use
+const useProductionAPI = isProduction && hasApiKey;
 
 // Mock data for fallback when API is unavailable
 const mockNewsData = {
@@ -82,8 +91,30 @@ const mockNewsData = {
   }
 };
 
-// API request function with fallback
+// API request function with production serverless functions and fallback
 export async function fetchNews(category, country = 'us') {
+  // Use production serverless functions if available
+  if (useProductionAPI) {
+    try {
+      console.log(`Using production API for ${category} news`);
+      const response = await fetch(
+        `${PRODUCTION_BASE_URL}/news/${category}?country=${country}`
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Production API failed, falling back to direct API:', error);
+      // Fall through to direct API if serverless fails
+    }
+  }
+
+  // Direct API call for development or fallback
   if (!hasApiKey) {
     console.warn('API key not found. Using mock data for demonstration.');
     return {
@@ -93,7 +124,7 @@ export async function fetchNews(category, country = 'us') {
 
   try {
     const response = await fetch(
-      `${BASE_URL}/top-headlines?category=${category}&country=${country}&apiKey=${API_KEY}`
+      `${DEVELOPMENT_BASE_URL}/top-headlines?category=${category}&country=${country}&apiKey=${API_KEY}`
     );
 
     if (!response.ok) {
@@ -115,8 +146,30 @@ export async function fetchNews(category, country = 'us') {
   }
 }
 
-// Search function with fallback
+// Search function with production serverless functions and fallback
 export async function searchNews(query) {
+  // Use production serverless functions if available
+  if (useProductionAPI) {
+    try {
+      console.log(`Using production API for search: "${query}"`);
+      const response = await fetch(
+        `${PRODUCTION_BASE_URL}/search?q=${encodeURIComponent(query)}`
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Production search API failed, falling back to direct API:', error);
+      // Fall through to direct API if serverless fails
+    }
+  }
+
+  // Direct API call for development or fallback
   if (!hasApiKey) {
     console.warn('API key not found. Using mock search results.');
     const mockResults = Object.values(mockNewsData).filter(article => 
@@ -130,7 +183,7 @@ export async function searchNews(query) {
 
   try {
     const response = await fetch(
-      `${BASE_URL}/everything?q=${encodeURIComponent(query)}&apiKey=${API_KEY}`
+      `${DEVELOPMENT_BASE_URL}/everything?q=${encodeURIComponent(query)}&apiKey=${API_KEY}`
     );
 
     if (!response.ok) {
@@ -161,8 +214,11 @@ export function getApiStatus() {
   return {
     hasApiKey,
     isUsingFallback: !hasApiKey,
-    message: hasApiKey 
-      ? 'Connected to News API' 
-      : 'Using demo data - API key required for live news'
+    isProductionReady: useProductionAPI,
+    message: useProductionAPI 
+      ? 'Connected to Production API (Serverless Functions)' 
+      : hasApiKey 
+        ? 'Connected to News API (Development)' 
+        : 'Using demo data - API key required for live news'
   };
 }
