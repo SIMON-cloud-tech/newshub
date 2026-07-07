@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "../CSS/Footer.css";
 import { FaTwitter, FaFacebookF, FaInstagram, FaLinkedin, FaYoutube, FaEnvelope, FaPhone, FaMapMarkerAlt, FaArrowUp } from "react-icons/fa";
 
@@ -52,14 +53,14 @@ function Footer() {
         <div className="footer-section">
           <h3 className="footer-heading">Quick Links</h3>
           <ul className="footer-links">
-            <li><a href="/general">General News</a></li>
-            <li><a href="/technology">Technology</a></li>
-            <li><a href="/business">Business</a></li>
-            <li><a href="/health">Health</a></li>
-            <li><a href="/sports">Sports</a></li>
-            <li><a href="/science">Science</a></li>
-            <li><a href="/entertainment">Entertainment</a></li>
-            <li><a href="/politics">Politics</a></li>
+            <li><Link to="/general">General News</Link></li>
+            <li><Link to="/technology">Technology</Link></li>
+            <li><Link to="/business">Business</Link></li>
+            <li><Link to="/health">Health</Link></li>
+            <li><Link to="/sports">Sports</Link></li>
+            <li><Link to="/science">Science</Link></li>
+            <li><Link to="/entertainment">Entertainment</Link></li>
+            <li><Link to="/politics">Politics</Link></li>
           </ul>
         </div>
 
@@ -67,14 +68,14 @@ function Footer() {
         <div className="footer-section">
           <h3 className="footer-heading">Categories</h3>
           <ul className="footer-links">
-            <li><a href="/education">Education</a></li>
-            <li><a href="/world">World News</a></li>
-            <li><a href="/economy">Economy</a></li>
-            <li><a href="/culture">Culture</a></li>
-            <li><a href="/lifestyle">Lifestyle</a></li>
-            <li><a href="/opinion">Opinion</a></li>
-            <li><a href="/podcasts">Podcasts</a></li>
-            <li><a href="/videos">Videos</a></li>
+            <li><Link to="/education">Education</Link></li>
+            <li><Link to="/world">World News</Link></li>
+            <li><Link to="/economy">Economy</Link></li>
+            <li><Link to="/culture">Culture</Link></li>
+            <li><Link to="/lifestyle">Lifestyle</Link></li>
+            <li><Link to="/opinion">Opinion</Link></li>
+            <li><Link to="/podcasts">Podcasts</Link></li>
+            <li><Link to="/videos">Videos</Link></li>
           </ul>
         </div>
 
@@ -122,10 +123,10 @@ function Footer() {
         <div className="footer-bottom-content">
           <p>&copy; {new Date().getFullYear()} NewsHub. All rights reserved.</p>
           <div className="footer-bottom-links">
-            <a href="/privacy">Privacy Policy</a>
-            <a href="/terms">Terms of Service</a>
-            <a href="/cookies">Cookie Policy</a>
-            <a href="/sitemap">Sitemap</a>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/terms">Terms of Service</Link>
+            <Link to="/cookies">Cookie Policy</Link>
+            <Link to="/sitemap">Sitemap</Link>
           </div>
         </div>
       </div>

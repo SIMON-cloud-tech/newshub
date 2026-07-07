@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import '../CSS/Education.css'; // ✅ reuse same CSS
+import '../CSS/Education.css'; //reuse css file
 import { fetchNews, getApiStatus } from '../../utils/api';
 
 function Business() {

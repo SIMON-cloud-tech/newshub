@@ -12,6 +12,13 @@ import Business from './Components/JSX/Business';
 import Technology from './Components/JSX/Technology';
 import Footer from './Components/JSX/Footer'; 
 import Entertainment from './Components/JSX/Entertainment';
+import World from './Components/JSX/World';
+import Economy from './Components/JSX/Economy';
+import Culture from './Components/JSX/Culture';
+import Lifestyle from './Components/JSX/Lifestyle';
+import Opinion from './Components/JSX/Opinion';
+import Podcasts from './Components/JSX/Podcasts';
+import Videos from './Components/JSX/Videos';
 
 
  function App(){
@@ -128,6 +135,76 @@ import Entertainment from './Components/JSX/Entertainment';
                         keywords="entertainment, movies, music, celebrities, showbiz"
                     />
                     <Entertainment />
+                </>
+            } />
+            <Route path="/world" element={
+                <>
+                    <SEO 
+                        title="World News - Global Updates & International Stories" 
+                        description="Stay informed with the latest world news, global events, and international stories."
+                        keywords="world news, international, global events, foreign affairs"
+                    />
+                    <World />
+                </>
+            } />
+            <Route path="/economy" element={
+                <>
+                    <SEO 
+                        title="Economy News - Financial Markets & Economic Updates" 
+                        description="Get the latest economy news, financial market updates, and economic analysis."
+                        keywords="economy, finance, markets, economic news, financial updates"
+                    />
+                    <Economy />
+                </>
+            } />
+            <Route path="/culture" element={
+                <>
+                    <SEO 
+                        title="Culture & Arts - Art, Music, Literature & Cultural Events" 
+                        description="Explore the latest in culture, arts, music, literature, and cultural events worldwide."
+                        keywords="culture, arts, music, literature, cultural events, exhibitions"
+                    />
+                    <Culture />
+                </>
+            } />
+            <Route path="/lifestyle" element={
+                <>
+                    <SEO 
+                        title="Lifestyle & Wellness - Health, Fitness & Living Tips" 
+                        description="Discover lifestyle tips, wellness advice, health trends, and living inspiration."
+                        keywords="lifestyle, wellness, health, fitness, living tips, self-care"
+                    />
+                    <Lifestyle />
+                </>
+            } />
+            <Route path="/opinion" element={
+                <>
+                    <SEO 
+                        title="Opinion & Analysis - Expert Views & Commentary" 
+                        description="Read expert opinions, analysis, and commentary on current events and important issues."
+                        keywords="opinion, analysis, commentary, expert views, editorial, perspective"
+                    />
+                    <Opinion />
+                </>
+            } />
+            <Route path="/podcasts" element={
+                <>
+                    <SEO 
+                        title="Podcasts & Audio - Audio Content & Shows" 
+                        description="Listen to our latest podcasts, audio shows, and exclusive audio content."
+                        keywords="podcasts, audio, shows, listening, audio content, sound"
+                    />
+                    <Podcasts />
+                </>
+            } />
+            <Route path="/videos" element={
+                <>
+                    <SEO 
+                        title="Video Content - News Videos & Visual Stories" 
+                        description="Watch the latest news videos, visual stories, and video content from around the world."
+                        keywords="videos, video content, news videos, visual stories, multimedia"
+                    />
+                    <Videos />
                 </>
             } />
         </Routes>

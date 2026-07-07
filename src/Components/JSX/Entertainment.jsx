@@ -18,10 +18,10 @@ function Entertainment() {
       return; //otherwise proceed to the external API.
     }
 
-    const fetchArticles = async () => { 
+    const fetchArticles = async () => { //call the api call from our utility js file
       try { 
         const apiStatus = getApiStatus();
-        const data = await fetchNews('entertainment');
+        const data = await fetchNews('entertainment');//predefine the news to only return entertainment news
         setArticles(data.articles || []);
         
         // Only cache if we have real API data
@@ -64,7 +64,7 @@ function Entertainment() {
       <h2>Entertainment News</h2>
       <div className="show-more">
         <button onClick={() => setShowAll(prev => !prev)}>
-          {showAll ? "Show Less" : "Show More"} {/*we decide how many cards to be displayed upon click*/}
+          {showAll ? "Show Less" : "Show More"} {/*we decide how many cards to be displayed upon click conditionally*/}
         </button>
       </div>
       <div className="education-grid">
